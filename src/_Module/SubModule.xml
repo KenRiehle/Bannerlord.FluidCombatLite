@@ -22,7 +22,7 @@
 
   <SubModules>
     <SubModule>
-      <Name value="Bannerlord.FluidCombatLite" />
+      <Name value="Fluid Combat Lite" />
       <DLLName value="Bannerlord.FluidCombatLite.dll" />
       <SubModuleClassType value="Bannerlord.FluidCombatNext.SubModule" />
       <Tags>
