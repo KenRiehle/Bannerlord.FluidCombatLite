@@ -10,8 +10,27 @@ namespace Bannerlord.FluidCombatNext.HotKeys
 {
     public class FluidBlockKey : HotKeyBase
     {
-        public static bool IsKeyDown { get; set; } = false;
+        private static bool _keyboardIsDown = false;
+        private static bool _controllerIsDown = false;
 
+        public static bool IsKeyDown
+        {
+            get => _keyboardIsDown || _controllerIsDown;
+            set => _keyboardIsDown = value;
+        }
+
+        public static bool IsControllerDown => _controllerIsDown;
+
+        public static void SetControllerState(bool isDown)
+        {
+            if (isDown && !_controllerIsDown)
+            {
+                FluidBlockingPatch.PrevDefenseType = 0U;
+                UpdateSettings();
+            }
+
+            _controllerIsDown = isDown;
+        }
         public FluidBlockKey() : base(nameof(FluidBlockKey),
             displayName: "Fluid Defend",
             description: "Allows you to defend from different directions while holding the key.",
@@ -31,7 +50,7 @@ namespace Bannerlord.FluidCombatNext.HotKeys
             return isAliveAndInBattle;
         }
 
-        private void UpdateSettings()
+        private static void UpdateSettings()
         {
             try
             {

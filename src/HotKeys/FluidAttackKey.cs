@@ -1,7 +1,8 @@
-﻿using System;
-using Bannerlord.ButterLib.HotKeys;
+﻿using Bannerlord.ButterLib.HotKeys;
 using Bannerlord.FluidCombatNext.Helper;
+using Bannerlord.FluidCombatNext.HotKeys;
 using Bannerlord.FluidCombatNext.Patches;
+using System;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.InputSystem;
 using TaleWorlds.MountAndBlade;
@@ -10,9 +11,27 @@ namespace Bannerlord.FluidCombatNext
 {
     class FluidAttackKey : HotKeyBase
 	{
-		public static bool IsKeyDown { get; set; } = false;
+        private static bool _keyboardIsDown = false;
+        private static bool _controllerIsDown = false;
 
-		public FluidAttackKey() : base(nameof(FluidAttackKey),
+        public static bool IsKeyDown
+        {
+            get => _keyboardIsDown || _controllerIsDown;
+            set => _keyboardIsDown = value;
+        }
+        public static bool IsControllerDown => _controllerIsDown;
+        public static void SetControllerState(bool isDown)
+        {
+            if (isDown && !_controllerIsDown)
+            {
+                FluidAttackingPatch.PrevAttackType = 0U;
+                UpdateSettings();
+            }
+
+            _controllerIsDown = isDown;
+        }
+
+        public FluidAttackKey() : base(nameof(FluidAttackKey),
             displayName: "Fluid Attack",
             description: "Allows you to attack from different directions while holding the key.",
 			defaultKey: InputKey.RightControl,
@@ -31,8 +50,8 @@ namespace Bannerlord.FluidCombatNext
             return isAliveAndInBattle;
         }
 
-		private void UpdateSettings()
-		{
+        private static void UpdateSettings()
+        {
 			try
 			{
 				if (Mission.Current.MainAgent.MountAgent != null)
@@ -47,9 +66,9 @@ namespace Bannerlord.FluidCombatNext
 				else
 				{
 					FluidAttackingPatch.RestrictAttackDirectionVert = FluidCombatSettings.Instance!.AttackRestriction.SelectedIndex == 1;
-					FluidAttackingPatch.RestrictAttackDirectionHoriz = FluidCombatSettings.Instance!.AttackRestriction.SelectedIndex == 2;
-					FluidAttackingPatch.IsChangeActive = true;
-					FluidAttackingPatch.Threshold = FluidCombatSettings.Instance!.AttackInputThreshold;
+                    FluidAttackingPatch.RestrictAttackDirectionHoriz = FluidCombatSettings.Instance.AttackRestriction.SelectedIndex == 2;
+                    FluidAttackingPatch.IsChangeActive = true;
+                    FluidAttackingPatch.Threshold = FluidCombatSettings.Instance!.AttackInputThreshold;
 					FluidAttackingPatch.XSensitivity = FluidCombatSettings.Instance!.AttackXSensitivity;
 					FluidAttackingPatch.YSensitivity = FluidCombatSettings.Instance!.AttackYSensitivity;
 				}

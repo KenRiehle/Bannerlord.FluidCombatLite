@@ -14,7 +14,7 @@ namespace Bannerlord.FluidCombatNext.Patches
     static class FluidBlockingPatch
     {
         private static bool _cachedDefend = false;
-
+        private static int _lastControllerDiagnostic = 0;
         public static Agent.MovementControlFlag PrevDefenseType = GameHelper.NoAttack;
         public static Agent.MovementControlFlag DefenseType = Agent.MovementControlFlag.DefendUp;
 
@@ -46,6 +46,29 @@ namespace Bannerlord.FluidCombatNext.Patches
                 return Agent.MovementControlFlag.DefendLeft;
             }
 
+            if (FluidBlockKey.IsControllerDown)
+            {
+                float absX = MathF.Abs(inputX);
+                float absY = MathF.Abs(inputY);
+
+                if (absX > absY)
+                {
+                    if (inputX < 0f)
+                        return Agent.MovementControlFlag.DefendLeft;
+
+                    if (inputX > 0f)
+                        return Agent.MovementControlFlag.DefendRight;
+                }
+                else if (absY > 0f)
+                {
+                    if (inputY < 0f)
+                        return Agent.MovementControlFlag.DefendUp;
+
+                    if (inputY > 0f)
+                        return Agent.MovementControlFlag.DefendDown;
+                }
+            }
+
             return agent.GetDefendMovementFlag();
         }
 
@@ -54,30 +77,56 @@ namespace Bannerlord.FluidCombatNext.Patches
             try
             {
                 Agent mainAgent = __instance.Mission.MainAgent;
+                bool controllerBlockDown =
+    Input.IsGamepadActive &&
+    (mainAgent.MovementFlags & Agent.MovementControlFlag.DefendDirMask) != 0;
 
-                float inputX = Input.MouseMoveX;
-                float inputY = Input.MouseMoveY;
+                FluidBlockKey.SetControllerState(controllerBlockDown);
+                float inputX;
+                float inputY;
+
+                if (FluidBlockKey.IsControllerDown)
+                {
+                    var rightStick = __instance.Mission.InputManager.GetControllerRightStickState();
+
+                    inputX = rightStick.X;
+                    inputY = -rightStick.Y;
+                }
+                else
+                {
+                    inputX = Input.MouseMoveX;
+                    inputY = Input.MouseMoveY;
+                }
                 float inputWeight = (MathF.Abs(inputX) * XSensitivity + MathF.Abs(inputY) * YSensitivity) / 2f;
-
+                float effectiveThreshold = FluidBlockKey.IsControllerDown ? 0.25f : Threshold;
+                
                 if (FluidBlockKey.IsKeyDown || _cachedDefend)
                 {
                     _cachedDefend = false;
 
-                    if (PrevDefenseType == GameHelper.NoAttack || inputWeight > Threshold)
+                    if (PrevDefenseType == GameHelper.NoAttack || inputWeight > effectiveThreshold)
                         DefenseType = GetDefenseType(mainAgent, inputX, inputY);
 
                     if (DefenseType != PrevDefenseType && IsChangeActive)
                     {
                         Agent.MovementControlFlag cachedType = PrevDefenseType;
                         PrevDefenseType = DefenseType;
-                        
+
                         if (cachedType != GameHelper.NoAttack)
                         {
+                            if (FluidBlockKey.IsControllerDown)
+                            {
+                                mainAgent.MovementFlags &=
+                                    ~(Agent.MovementControlFlag.DefendMask |
+                                      Agent.MovementControlFlag.DefendBlock);
+                            }
+
                             _cachedDefend = true;
                             return;
                         }
                     }
 
+                    mainAgent.MovementFlags &= ~Agent.MovementControlFlag.DefendDirMask;
                     mainAgent.MovementFlags |= DefenseType;
                 }
             }

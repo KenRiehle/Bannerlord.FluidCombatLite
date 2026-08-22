@@ -19,7 +19,7 @@ namespace Bannerlord.FluidCombatNext
 
         public static readonly string Namespace = typeof(SubModule).Namespace;
         public static readonly string MainHarmonyDomain = $"mod.{Namespace.ToLower()}";
-        public const string DisplayName = "Fluid Combat Next";
+        public const string DisplayName = "Fluid Combat Lite";
         public const string ModuleName = "FluidCombatNext"; //Can't have . or spaces
         public const string HotkeyCategory = "FluidCombatNext"; //Can't have . or spaces
 
@@ -66,7 +66,9 @@ namespace Bannerlord.FluidCombatNext
                 _hotkeyManager = HotKeyManager.CreateWithOwnCategory(ModuleName, HotkeyCategory)!;
 
                 _hotkeyManager.Add<FluidAttackKey>();
+                _hotkeyManager.Add<FluidAttackControllerKey>();
                 _hotkeyManager.Add<FluidBlockKey>();
+                _hotkeyManager.Add<FluidBlockControllerKey>();
 
                 _hotkeyManager.Build();
             }

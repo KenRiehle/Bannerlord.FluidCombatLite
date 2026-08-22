@@ -67,15 +67,28 @@ namespace Bannerlord.FluidCombatNext.Patches
             {
                 Agent mainAgent = __instance.Mission.MainAgent;
 
-                float inputX = Input.MouseMoveX;
-                float inputY = Input.MouseMoveY;
+                float inputX;
+                float inputY;
+
+                if (FluidAttackKey.IsControllerDown)
+                {
+                    var rightStick = __instance.Mission.InputManager.GetControllerRightStickState();
+
+                    inputX = rightStick.X;
+                    inputY = -rightStick.Y;
+                }
+                else
+                {
+                    inputX = Input.MouseMoveX;
+                    inputY = Input.MouseMoveY;
+                }
                 float inputWeight = (MathF.Abs(inputX) * XSensitivity + MathF.Abs(inputY) * YSensitivity) / 2f;
-                
+                float effectiveThreshold = FluidAttackKey.IsControllerDown ? 0.25f : Threshold;
                 if (FluidAttackKey.IsKeyDown || _cachedAttack)
                 {
                     _cachedAttack = false;
 
-                    if (PrevAttackType == GameHelper.NoAttack || inputWeight > Threshold)
+                    if (PrevAttackType == GameHelper.NoAttack || inputWeight > effectiveThreshold)
                         AttackType = GetAttackDirection(mainAgent, inputX, inputY);
 
                     if (AttackType != PrevAttackType && IsChangeActive)
