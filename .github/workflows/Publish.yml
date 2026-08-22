@@ -135,13 +135,13 @@ jobs:
         echo "mod_description=$desc" >> $env:GITHUB_OUTPUT
 
     - name: Upload Modules folder
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: all
         path: ./versions/
 
     - name: Upload Modules folder
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: latest
         path: ./versions/latest/
@@ -150,7 +150,8 @@ jobs:
 #         GITHUB          #
 ###########################
   publish-on-github:
-    needs: ["build-module"]
+  if: ${{ false }}
+  needs: ["build-module"]
     uses: BUTR/workflows/.github/workflows/release-github.yml@master
     with:
       mod_id: ${{ needs.build-module.outputs.mod_namespace }}
@@ -162,7 +163,8 @@ jobs:
 #          STEAM          #
 ###########################
   publish-on-steam:
-    needs: ["build-module"]
+  if: ${{ false }}
+  needs: ["build-module"]
     uses: BUTR/workflows/.github/workflows/release-steam.yml@master
     with:
       workshop_id: 2954311115
