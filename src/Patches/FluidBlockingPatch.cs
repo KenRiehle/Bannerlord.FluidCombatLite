@@ -1,5 +1,5 @@
-﻿using Bannerlord.FluidCombatNext.Helper;
-using Bannerlord.FluidCombatNext.HotKeys;
+﻿using Bannerlord.FluidCombatReforged.Helper;
+using Bannerlord.FluidCombatReforged.HotKeys;
 using HarmonyLib;
 using System;
 using TaleWorlds.InputSystem;
@@ -7,7 +7,7 @@ using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 using TaleWorlds.MountAndBlade.View.MissionViews;
 
-namespace Bannerlord.FluidCombatNext.Patches
+namespace Bannerlord.FluidCombatReforged.Patches
 {
     //Patch the polling thread that handles input
     [HarmonyPatch(typeof(MissionMainAgentController), "ControlTick")]

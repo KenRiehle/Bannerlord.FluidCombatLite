@@ -7,7 +7,7 @@ using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TaleWorlds.MountAndBlade;
 
-namespace Bannerlord.FluidCombatNext.Helper
+namespace Bannerlord.FluidCombatReforged.Helper
 {
     public static class GameHelper
     {

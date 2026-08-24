@@ -9,8 +9,8 @@
         <ModuleId>$(MSBuildProjectName)</ModuleId>
         <ModuleName>$(MSBuildProjectName)</ModuleName>
         <GameFolder>$(BANNERLORD_GAME_DIR)</GameFolder>
-        <GameVersion>1.1.2</GameVersion>
-        <AssemblyName>Bannerlord.FluidCombatLite</AssemblyName>
+        <GameVersion>1.4.7</GameVersion>
+        <AssemblyName>Bannerlord.FluidCombatReforged</AssemblyName>
     </PropertyGroup> 
 
     <PropertyGroup Condition="$(TargetFramework) == 'net472' AND $(OS) == 'Windows_NT'">

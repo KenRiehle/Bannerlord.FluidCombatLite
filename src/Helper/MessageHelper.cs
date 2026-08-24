@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using TaleWorlds.Library;
 
-namespace Bannerlord.FluidCombatNext.Helper
+namespace Bannerlord.FluidCombatReforged.Helper
 {
     public static class MessageHelper
     {

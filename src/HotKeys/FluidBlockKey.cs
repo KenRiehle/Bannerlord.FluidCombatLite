@@ -1,12 +1,12 @@
 ﻿using System;
 using Bannerlord.ButterLib.HotKeys;
-using Bannerlord.FluidCombatNext.Helper;
-using Bannerlord.FluidCombatNext.Patches;
+using Bannerlord.FluidCombatReforged.Helper;
+using Bannerlord.FluidCombatReforged.Patches;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.InputSystem;
 using TaleWorlds.MountAndBlade;
 
-namespace Bannerlord.FluidCombatNext.HotKeys
+namespace Bannerlord.FluidCombatReforged.HotKeys
 {
     public class FluidBlockKey : HotKeyBase
     {

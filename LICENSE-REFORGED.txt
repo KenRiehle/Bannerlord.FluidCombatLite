@@ -1,0 +1,11 @@
+Fluid Combat Reforged
+
+Copyright © 2026. All Rights Reserved.
+
+This notice applies only to original code, modifications, documentation, features, and other material created specifically for Fluid Combat Reforged.
+
+Permission is not granted to redistribute, republish, repackage, port, modify for redistribution, incorporate into another project, or create derivative public releases of Fluid Combat Reforged-specific material without prior permission.
+
+This notice does not supersede, revoke, or restrict any rights previously granted for upstream material under licenses that applied to that material before its inclusion in Fluid Combat Reforged.
+
+The existing upstream license files are retained with this project for the material to which those licenses apply.

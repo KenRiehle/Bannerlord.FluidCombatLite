@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.1.11312.151
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Bannerlord.FluidCombatNext", "Bannerlord.FluidCombatNext.csproj", "{0BDD779D-74E3-4E54-B8E1-5C3C844156B7}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Bannerlord.FluidCombatReforged", "Bannerlord.FluidCombatReforged.csproj", "{0BDD779D-74E3-4E54-B8E1-5C3C844156B7}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".github", ".github", "{A36C11F7-2C56-424B-A18B-67E6BA96E313}"
 	ProjectSection(SolutionItems) = preProject

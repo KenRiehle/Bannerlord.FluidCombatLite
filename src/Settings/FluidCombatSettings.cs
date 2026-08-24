@@ -4,7 +4,7 @@ using MCM.Abstractions.Base.Global;
 using MCM.Common;
 using System.Reflection;
 
-namespace Bannerlord.FluidCombatNext
+namespace Bannerlord.FluidCombatReforged
 {
     public class FluidCombatSettings : AttributeGlobalSettings<FluidCombatSettings>
     {

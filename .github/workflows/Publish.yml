@@ -13,11 +13,11 @@ env:
   # Disable sending .NET CLI telemetry to Microsoft.
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   # Module Namespace
-  MODULE_NAMESPACE: "Bannerlord.FluidCombatNext"
+  MODULE_NAMESPACE: "Bannerlord.FluidCombatReforged"
   # Module Name
-  MODULE_NAME: "FluidCombatNext"
+  MODULE_NAME: "FluidCombatReforged"
   # Module Display Name
-  MODULE_DISPLAY_NAME: "Fluid Combat Next"
+  MODULE_DISPLAY_NAME: "Fluid Combat Reforged"
   # Game Directory for build
   BANNERLORD_GAME_DIR: "./bannerlord"
 
@@ -149,9 +149,9 @@ jobs:
 ###########################
 #         GITHUB          #
 ###########################
-  publish-on-github:
-  if: ${{ false }}
-  needs: ["build-module"]
+    publish-on-github:
+    if: ${{ false }}
+    needs: ["build-module"]
     uses: BUTR/workflows/.github/workflows/release-github.yml@master
     with:
       mod_id: ${{ needs.build-module.outputs.mod_namespace }}
@@ -162,9 +162,9 @@ jobs:
 ###########################
 #          STEAM          #
 ###########################
-  publish-on-steam:
-  if: ${{ false }}
-  needs: ["build-module"]
+    publish-on-steam:
+    if: ${{ false }}
+    needs: ["build-module"]
     uses: BUTR/workflows/.github/workflows/release-steam.yml@master
     with:
       workshop_id: 2954311115

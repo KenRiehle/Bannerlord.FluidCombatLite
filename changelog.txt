@@ -1,5 +1,12 @@
----------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------
 Version: 1.0.0
-Game Versions: v1.1.0,v1.1.2
-* Initial mod creation
----------------------------------------------------------------------------------------------------
+Game Version: v1.4.7
+
+* Initial release of Fluid Combat Reforged.
+* Reworked and streamlined from Fluid Combat Lite.
+* Updated and expanded controller support.
+* Removed unnecessary legacy/bloated functionality.
+* Fixed combat-control functionality and compatibility issues.
+* Updated internal module, assembly, namespace, and project naming to Fluid Combat Reforged.
+* Built and tested for Mount & Blade II: Bannerlord v1.4.7.
+----------------------------------------------------------------------------------------------------

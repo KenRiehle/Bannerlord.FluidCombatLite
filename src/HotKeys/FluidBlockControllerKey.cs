@@ -1,8 +1,8 @@
 ﻿using Bannerlord.ButterLib.HotKeys;
-using Bannerlord.FluidCombatNext.Helper;
+using Bannerlord.FluidCombatReforged.Helper;
 using TaleWorlds.InputSystem;
 
-namespace Bannerlord.FluidCombatNext.HotKeys
+namespace Bannerlord.FluidCombatReforged.HotKeys
 {
     public class FluidBlockControllerKey : HotKeyBase
     {

@@ -1,9 +1,9 @@
 ﻿using Bannerlord.ButterLib;
 using Bannerlord.ButterLib.Common.Extensions;
 using Bannerlord.ButterLib.HotKeys;
-using Bannerlord.FluidCombatNext.Helper;
-using Bannerlord.FluidCombatNext.HotKeys;
-using Bannerlord.FluidCombatNext.Patches;
+using Bannerlord.FluidCombatReforged.Helper;
+using Bannerlord.FluidCombatReforged.HotKeys;
+using Bannerlord.FluidCombatReforged.Patches;
 using HarmonyLib;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -11,7 +11,7 @@ using Serilog.Events;
 using System;
 using TaleWorlds.MountAndBlade;
 
-namespace Bannerlord.FluidCombatNext
+namespace Bannerlord.FluidCombatReforged
 {
     public class SubModule : MBSubModuleBase
     {
@@ -19,9 +19,9 @@ namespace Bannerlord.FluidCombatNext
 
         public static readonly string Namespace = typeof(SubModule).Namespace;
         public static readonly string MainHarmonyDomain = $"mod.{Namespace.ToLower()}";
-        public const string DisplayName = "Fluid Combat Lite";
-        public const string ModuleName = "FluidCombatNext"; //Can't have . or spaces
-        public const string HotkeyCategory = "FluidCombatNext"; //Can't have . or spaces
+        public const string DisplayName = " Fluid Combat Reforged";
+        public const string ModuleName = "FluidCombatReforged"; //Can't have . or spaces
+        public const string HotkeyCategory = "FluidCombatReforged"; //Can't have . or spaces
 
         protected override void OnSubModuleLoad()
         {

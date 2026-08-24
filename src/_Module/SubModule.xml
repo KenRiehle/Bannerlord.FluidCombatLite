@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Module xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://www.taleworlds.com/mb2_mods_schema.xsd">
-  <Id value="Bannerlord.FluidCombatLite" />
-  <Name value="Fluid Combat Lite" />
-  <Version value="v1.1.0" />
+  <Id value="Bannerlord.FluidCombatReforged" />
+  <Name value=" Fluid Combat Reforged" />
+  <Version value="v1.0.0" />
   <DefaultModule value="false" />
   <SingleplayerModule value="true" />
   <MultiplayerModule value="false" />
@@ -22,17 +22,13 @@
 
   <SubModules>
     <SubModule>
-      <Name value="Fluid Combat Lite" />
-      <DLLName value="Bannerlord.FluidCombatLite.dll" />
-      <SubModuleClassType value="Bannerlord.FluidCombatNext.SubModule" />
+      <Name value=" Fluid Combat Reforged" />
+      <DLLName value="Bannerlord.FluidCombatReforged.dll" />
+      <SubModuleClassType value="Bannerlord.FluidCombatReforged.SubModule" />
       <Tags>
         <Tag key="DedicatedServerType" value="none" />
         <Tag key="IsNoRenderModeElement" value="false" />
       </Tags>
     </SubModule>
   </SubModules>
-
-  <Xmls>
-    <Xml id="FluidCombatNextConfig" path="ModuleData/FluidCombatNextConfig.xml" />
-  </Xmls>
 </Module>
