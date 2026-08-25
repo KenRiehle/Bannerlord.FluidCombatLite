@@ -1,28 +1,19 @@
 <Tasks>
     <GetItem>
         <ItemId Value="3789152139"/>
-        <!-- Fluid Combat Reforged Steam Workshop item -->
     </GetItem>
 
     <UpdateItem>
-        <ModuleFolder Value="D:\SteamLibrary\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\Bannerlord.FluidCombatReforged"/>
-        <!-- Direct path to the Fluid Combat Reforged module -->
-
-        <ItemDescription Value="Fluid Combat Reforged rebuilds and modernizes Fluid Combat for Bannerlord v1.4.7. Features streamlined attack and blocking controls, keyboard and mouse support, expanded controller support, configurable combat behavior through MCM, and improved compatibility. War Sails is supported but not required."/>
-        <!-- Description displayed on Steam Workshop -->
+        <ModuleFolder Value="C:\Users\kerie\source\repos\Bannerlord.FluidCombatReforged\release\Bannerlord.FluidCombatReforged"/>
 
         <Tags>
             <Tag Value="Utility" />
             <Tag Value="Singleplayer" />
-            <Tag Value="v1.4.7" />
+            <Tag Value="v1.5.1" />
         </Tags>
 
-        <Image Value="C:\Users\kerie\source\repos\Bannerlord.FluidCombatReforged\workshop\banner.jpg"/>
-        <!-- Featured Workshop image; keep below 1 MB -->
+        <Visibility Value="Public"/>
 
-        <Visibility Value="Private"/>
-        <!-- Keep Private until final verification -->
-
-        <ChangeNotes Value="Updated Fluid Combat Reforged Workshop information, paths, tags, and preview image for Bannerlord v1.4.7."/>
+        <ChangeNotes Value="Fluid Combat Reforged v1.2.0 - Updated and rebuilt for Bannerlord v1.5.1. Campaign, Sandbox, Custom Battle, keyboard and mouse, and controller melee combat tested successfully. The intermittent controller bow and thrown-weapon issue remains a known issue."/>
     </UpdateItem>
 </Tasks>
