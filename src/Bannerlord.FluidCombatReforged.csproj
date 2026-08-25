@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <Version>0.0.1</Version>
+        <Version>1.2.0</Version>
         <TargetFramework>net472</TargetFramework>
         <Platforms>x64;AnyCPU</Platforms>
         <LangVersion>10.0</LangVersion>
@@ -9,7 +9,7 @@
         <ModuleId>$(MSBuildProjectName)</ModuleId>
         <ModuleName>$(MSBuildProjectName)</ModuleName>
         <GameFolder>$(BANNERLORD_GAME_DIR)</GameFolder>
-        <GameVersion>1.4.7</GameVersion>
+        <GameVersion>1.5.1</GameVersion>
         <AssemblyName>Bannerlord.FluidCombatReforged</AssemblyName>
     </PropertyGroup> 
 
